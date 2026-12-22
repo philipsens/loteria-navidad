@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lotería de Navidad checker</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Lotería de Navidad</h1>
+    <p id="status" role="status">Loading results…</p>
+    <p id="count"></p>
+    <p id="error" role="alert"></p>
+
+    <form id="form">
+      <label>Number
+        <input id="number" inputmode="numeric" pattern="\d{1,5}" maxlength="5" placeholder="00000" required autocomplete="off">
+      </label>
+      <label>Played (€)
+        <input id="stake" type="number" min="0.01" step="0.01" value="20" required>
+      </label>
+      <button value="search">Search</button>
+      <button value="save">Save</button>
+    </form>
+    <ul id="search-result" aria-live="polite"></ul>
+
+    <h2>My numbers</h2>
+    <p id="empty">No saved numbers yet. They are stored in this browser only.</p>
+    <ul id="saved"></ul>
+    <p id="total"></p>
+
+    <footer>
+      Unofficial. Data from
+      <a href="https://github.com/pclemente/NumerosLoteriaNavidad">NumerosLoteriaNavidad</a>,
+      which updates about every 5 minutes. Always check against the
+      <a href="https://www.loteriasyapuestas.es/es/loteria-nacional">official list</a>.
+    </footer>
+  </main>
+</body>
+</html>
