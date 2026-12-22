@@ -14,5 +14,6 @@ li strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 li span { margin-left: auto; }
 li.won { border-color: #2a9d4b; background: #2a9d4b33; font-weight: 600; }
 #error { color: #d64541; }
-#total { font-weight: 600; }
+.total { font-weight: 600; }
+#share-box input { box-sizing: border-box; width: 100%; margin-top: 0.5rem; }
 footer { margin-top: 2rem; font-size: 0.8rem; opacity: 0.75; }

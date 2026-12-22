@@ -26,10 +26,23 @@
     </form>
     <ul id="search-result" aria-live="polite"></ul>
 
+    <section id="shared-section" hidden>
+      <h2>Shared with you</h2>
+      <ul id="shared"></ul>
+      <p id="shared-total" class="total"></p>
+      <button type="button" id="import">Add to my numbers</button>
+      <button type="button" id="close-shared">Close</button>
+    </section>
+
     <h2>My numbers</h2>
     <p id="empty">No saved numbers yet. They are stored in this browser only.</p>
     <ul id="saved"></ul>
-    <p id="total"></p>
+    <p id="total" class="total"></p>
+    <button type="button" id="share" hidden>Share my numbers</button>
+    <div id="share-box" hidden>
+      <input id="share-link" readonly aria-label="Share link">
+      <p id="share-note" role="status"></p>
+    </div>
 
     <footer>
       Unofficial. Data from
