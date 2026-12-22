@@ -1,4 +1,5 @@
 import { check, normalize } from "./check.js";
+import { decodeShare, encodeShare } from "./share.js";
 
 const API = "https://api-loteria.pabloclementeperez.com/output/";
 const STORAGE_KEY = "loteria-navidad.numbers";
@@ -10,6 +11,7 @@ const euros = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR
 let data = null;
 let searched = null;
 let saved = load();
+let shared = decodeShare(location.hash);
 
 function load() {
   try {
@@ -21,6 +23,7 @@ function load() {
 }
 
 function store() {
+  $("share-box").hidden = true;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   } catch {
@@ -112,12 +115,55 @@ function render() {
     }),
   );
   $("empty").hidden = saved.length > 0;
+  $("share").hidden = saved.length === 0;
+  $("total").textContent = total(saved);
 
-  const total = data
-    ? saved.reduce((sum, e) => sum + check(e.number, e.stake, data.results, data.status).euros, 0)
-    : 0;
-  $("total").textContent = total > 0 ? `Total: ${euros.format(total)}` : "";
+  $("shared-section").hidden = shared.length === 0;
+  $("shared").replaceChildren(...shared.map((entry) => row(entry.number, entry.stake)));
+  $("shared-total").textContent = total(shared);
 }
+
+function total(entries) {
+  const sum = data
+    ? entries.reduce((s, e) => s + check(e.number, e.stake, data.results, data.status).euros, 0)
+    : 0;
+  return sum > 0 ? `Total: ${euros.format(sum)}` : "";
+}
+
+function closeShared() {
+  history.replaceState(null, "", location.pathname + location.search);
+  shared = [];
+  render();
+}
+
+$("share").addEventListener("click", async () => {
+  const link = new URL(encodeShare(saved), location.href).href;
+  // Also shown on screen, for browsers that refuse clipboard access.
+  $("share-link").value = link;
+  $("share-box").hidden = false;
+  try {
+    await navigator.clipboard.writeText(link);
+    $("share-note").textContent = "Link copied.";
+  } catch {
+    $("share-link").select();
+    $("share-note").textContent = "Copy the link above.";
+  }
+});
+
+$("import").addEventListener("click", () => {
+  // Numbers you already saved keep your own amount.
+  const own = new Set(saved.map((e) => e.number));
+  saved = [...saved, ...shared.filter((e) => !own.has(e.number))];
+  store();
+  closeShared();
+});
+
+$("close-shared").addEventListener("click", closeShared);
+
+window.addEventListener("hashchange", () => {
+  shared = decodeShare(location.hash);
+  render();
+});
 
 $("form").addEventListener("submit", (event) => {
   event.preventDefault();
